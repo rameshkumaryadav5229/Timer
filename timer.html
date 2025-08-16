@@ -1,0 +1,48 @@
+<html>
+<head>
+    <title>Timer</title>
+    <style>
+        #hc {
+            margin-top: 10%;
+            font-size: 50px;
+        }
+    </style>
+</head>
+<body bgcolor="aqua">
+    <center>
+        <h1 id="hc">Countdown Timer</h1>
+        <div>
+            <p id="msg" style="font-size:70px; margin-top:0%; color:green; border: 1px solid red; 
+            height:100px; width:500px;border-radius: 10px;
+    box-shadow: 0px 0px 20px black;"></p>
+        </div>
+    </center>
+    <script>
+        var countDate = new Date("june 10, 2026 15:30:21").getTime();
+
+        function set() {
+            var currentdate = new Date().getTime();
+            var sub = countDate - currentdate;
+            var days = Math.floor(sub / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((sub % (1000 * 60 * 60 * 24))/ (1000 * 60 * 60)); 
+
+            var minutes = Math.floor((sub % (1000 * 60 * 60))/ (1000 * 60));
+            var seconds = Math.floor((sub % (1000 * 60)) / 1000);
+            document.getElementById("msg").innerHTML = days + "d  " + hours + "h   "
+                + minutes + "m " + seconds + "s ";
+
+		console.log(hours);
+            if (sub < 0) {
+                clearInterval(i);
+                document.getElementById("msg").innerHTML = " Offer Expire";
+            }
+
+        }
+
+        var i = setInterval(function () {
+            set();
+        }, 1000)
+    </script>
+</body>
+
+</html>
